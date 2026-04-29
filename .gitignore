@@ -3,3 +3,8 @@ data/raw/
 __pycache__/
 .DS_Store
 *.pyc
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/*.tfvars
