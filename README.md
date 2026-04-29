@@ -6,6 +6,8 @@ bananas) across major producer countries in Africa and Latin America.
 
 > Built to explore supply chain transparency and producer price trends for
 > commodities commonly associated with ethical sourcing and agricultural supply chain transparency.
+>
+> ![Pipeline CI](https://github.com/Toyor12/un-agri-commodity-pipeline/actions/workflows/ci.yml/badge.svg)
 
 ## Architecture
 
