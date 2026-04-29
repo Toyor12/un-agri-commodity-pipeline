@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  bronze:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python src/ingestion/ingest_bronze.py
+
+  silver:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python src/transforms/transform_silver.py
+    depends_on:
+      - bronze
+
+  gold:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python src/transforms/transform_gold.py
+    depends_on:
+      - silver
+
+  quality:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python src/quality/quality_checks.py
+    depends_on:
+      - gold
